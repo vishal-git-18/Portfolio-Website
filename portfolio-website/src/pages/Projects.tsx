@@ -9,7 +9,7 @@ export default function Projects() {
   let globalIdx = 0;
 
   return (
-    <div className="flex flex-col items-center text-white px-6 md:px-20 py-16">
+    <div className="flex flex-col items-center text-white px-6 md:px-14 py-16">
       {/* Heading */}
       <h1
         className="text-6xl md:text-7xl font-extrabold italic text-center text-white mb-24"
@@ -19,25 +19,26 @@ export default function Projects() {
       </h1>
 
       {/* Timeline container */}
-      <div className="relative w-full max-w-6xl">
+      <div className="relative w-full max-w-[1380px]">
         {/* Continuous vertical timeline line */}
         <div className="absolute left-1/2 w-0.5 bg-gray-700 -top-16 bottom-0 -translate-x-1/2"></div>
 
-        {years.map((year) => {
+        {years.map((year, yearIdx) => {
+          const isLastYear = yearIdx === years.length - 1;
           const yearProjects = projects.filter((p) => p.year === year);
 
           return (
-            <div key={year} className="relative mb-8">
+            <div key={year} className="relative mb-8 last:mb-0">
               {/* Projects for this year */}
               {yearProjects.map((project) => {
                 const isLeft = globalIdx % 2 === 0; // global alternation
                 globalIdx++; // increment for next project
 
                 return (
-                  <div key={project.title} className="relative mb-8 last:mb-0">
+                  <div key={project.title} className="relative -mt-16 first:mt-0 pointer-events-none">
                     <div className="flex items-center">
                       {/* Left side */}
-                      <div className="w-full max-w-[600px] flex justify-start pr-4 pl-4 mx-auto">
+                      <div className="w-full max-w-[690px] flex justify-start pr-4 pl-4 mx-auto">
                         {isLeft && <ProjectCard project={project} />}
                       </div>
 
@@ -45,7 +46,7 @@ export default function Projects() {
                       <div className="absolute left-1/2 transform -translate-x-1/2 w-3 h-3 bg-[#ff4d6d] rounded-full z-10 border-2 border-black"></div>
 
                       {/* Right side */}
-                      <div className="w-full max-w-[600px] flex justify-start pr-4 pl-4 mx-auto">
+                      <div className="w-full max-w-[690px] flex justify-start pr-4 pl-4 mx-auto">
                         {!isLeft && <ProjectCard project={project} />}
                       </div>
                     </div>
@@ -55,7 +56,7 @@ export default function Projects() {
 
               {/* Year label AFTER projects */}
               <div
-                className="relative flex justify-center my-16"
+                className={`relative flex justify-center mt-16 ${isLastYear ? "mb-0" : "mb-16"}`}
                 style={{ backgroundColor: "hsl(var(--background))" }}
               >
                 <div className="px-6 py-2 z-20 relative">

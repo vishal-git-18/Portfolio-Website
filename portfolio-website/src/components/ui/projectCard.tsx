@@ -1,8 +1,32 @@
 import { projects } from "../../data/projects";
 
+const escapeRegExp = (str: string) => str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+// Wrap any keyword occurrences in a highlighted span
+const highlight = (text: string, keywords: string[] = []) => {
+  if (keywords.length === 0) return text;
+
+  // Longest first so longer phrases win over shorter overlapping ones
+  const pattern = [...keywords]
+    .sort((a, b) => b.length - a.length)
+    .map(escapeRegExp)
+    .join("|");
+  const parts = text.split(new RegExp(`(${pattern})`, "gi"));
+
+  return parts.map((part, i) =>
+    i % 2 === 1 ? (
+      <span key={i} className="text-white font-bold">
+        {part}
+      </span>
+    ) : (
+      part
+    )
+  );
+};
+
 export const ProjectCard = ({ project }: { project: typeof projects[0] }) => {
   return (
-    <div className="relative w-full flex-1 group">
+    <div className="relative w-full flex-1 group pointer-events-auto">
       <div className="relative w-full h-full px-6 pt-6 pb-2 rounded-2xl bg-[#111111] border border-white/10 overflow-hidden transition-all duration-500 hover:border-[#ff4d6d]/50">
         
         {/* Accent gradient circle */}
@@ -17,7 +41,13 @@ export const ProjectCard = ({ project }: { project: typeof projects[0] }) => {
         </div>
 
         {/* Description */}
-        <p className="text-sm text-gray-300 leading-relaxed mb-4">{project.description}</p>
+        <div className="space-y-2 mb-4">
+          {project.description.map((line, idx) => (
+            <p key={idx} className="text-base text-gray-300 leading-relaxed">
+              {highlight(line, project.keywords)}
+            </p>
+          ))}
+        </div>
 
         {/* Tech Stack */}
         <div className="flex flex-wrap gap-2 mb-2">
@@ -38,7 +68,7 @@ export const ProjectCard = ({ project }: { project: typeof projects[0] }) => {
               href={project.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm text-[#ff4d6d] hover:text-[#ff87a2] transition-colors group/link mb-2"
+              className="inline-flex items-center gap-2 text-sm text-[#ff4d6d] hover:text-[#ff87a2] transition-colors group/link pt-3 pb-1"
             >
               <span>View Project</span>
               <svg
