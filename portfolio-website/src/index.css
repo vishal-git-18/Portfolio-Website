@@ -6,7 +6,7 @@
   :root {
     --background: 0 0% 100%;
     --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
+    --card: 210 40% 98%;
     --card-foreground: 222.2 84% 4.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
@@ -28,12 +28,13 @@
     --chart-3: 197 37% 24%;
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
+    --brand: 347 77% 50%;               /* darker pink for contrast on white */
     --radius: 0.5rem
   }
   .dark {
     --background: 220 10% 6%;              /* true black */
     --foreground: 0 0% 100%;            /* pure white */
-    --card: 0 0% 5%;                    /* slightly lighter black for cards */
+    --card: 0 0% 7%;                    /* matches previous #111 cards */
     --card-foreground: 0 0% 100%;
     --popover: 0 0% 5%;
     --popover-foreground: 0 0% 100%;
@@ -50,6 +51,7 @@
     --border: 0 0% 20%;
     --input: 0 0% 20%;
     --ring: 0 0% 100%;
+    --brand: 350 100% 65%;              /* #ff4d6d */
     --radius: 0.5rem;
   }
 }

@@ -9,11 +9,11 @@ export default function Projects() {
   let globalIdx = 0;
 
   return (
-    <div className="flex flex-col items-center text-white px-6 md:px-14 py-16">
+    <div className="flex flex-col items-center text-foreground px-6 md:px-14 py-16">
       {/* Heading */}
       <h1
-        className="text-6xl md:text-7xl font-extrabold italic text-center text-white mb-24"
-        style={{ textShadow: "2px 2px 0 #ff4d6d" }}
+        className="text-6xl md:text-7xl font-extrabold italic text-center text-foreground mb-24"
+        style={{ textShadow: "2px 2px 0 hsl(var(--brand))" }}
       >
         Projects
       </h1>
@@ -21,7 +21,7 @@ export default function Projects() {
       {/* Timeline container */}
       <div className="relative w-full max-w-[1380px]">
         {/* Continuous vertical timeline line */}
-        <div className="absolute left-1/2 w-0.5 bg-gray-700 -top-16 bottom-0 -translate-x-1/2"></div>
+        <div className="absolute left-1/2 w-0.5 bg-foreground/20 -top-16 bottom-0 -translate-x-1/2"></div>
 
         {years.map((year, yearIdx) => {
           const isLastYear = yearIdx === years.length - 1;
@@ -43,7 +43,7 @@ export default function Projects() {
                       </div>
 
                       {/* Timeline dot */}
-                      <div className="absolute left-1/2 transform -translate-x-1/2 w-3 h-3 bg-[#ff4d6d] rounded-full z-10 border-2 border-black"></div>
+                      <div className="absolute left-1/2 transform -translate-x-1/2 w-3 h-3 bg-brand rounded-full z-10 border-2 border-background"></div>
 
                       {/* Right side */}
                       <div className="w-full max-w-[690px] flex justify-start pr-4 pl-4 mx-auto">
@@ -60,7 +60,7 @@ export default function Projects() {
                 style={{ backgroundColor: "hsl(var(--background))" }}
               >
                 <div className="px-6 py-2 z-20 relative">
-                  <div className="text-4xl md:text-5xl font-extrabold text-white">{year}</div>
+                  <div className="text-4xl md:text-5xl font-extrabold text-foreground">{year}</div>
                 </div>
               </div>
             </div>

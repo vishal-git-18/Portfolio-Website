@@ -15,7 +15,7 @@ const highlight = (text: string, keywords: string[] = []) => {
 
   return parts.map((part, i) =>
     i % 2 === 1 ? (
-      <span key={i} className="text-white font-bold">
+      <span key={i} className="text-foreground font-bold">
         {part}
       </span>
     ) : (
@@ -27,23 +27,23 @@ const highlight = (text: string, keywords: string[] = []) => {
 export const ProjectCard = ({ project }: { project: typeof projects[0] }) => {
   return (
     <div className="relative w-full flex-1 group pointer-events-auto">
-      <div className="relative w-full h-full px-6 pt-6 pb-2 rounded-2xl bg-[#111111] border border-white/10 overflow-hidden transition-all duration-500 hover:border-[#ff4d6d]/50">
+      <div className="relative w-full h-full px-6 pt-6 pb-2 rounded-2xl bg-card border border-foreground/10 overflow-hidden transition-all duration-500 hover:border-brand/50">
         
         {/* Accent gradient circle */}
-        <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-[#ff4d6d]/20 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+        <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-brand/20 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
         {/* Title */}
         <div className="mb-4 relative">
-          <h3 className="text-2xl font-bold text-white mb-1">
+          <h3 className="text-2xl font-bold text-foreground mb-1">
             {project.title}
           </h3>
-          <div className="h-0.5 w-16 bg-gradient-to-r from-[#ff4d6d] to-transparent"></div>
+          <div className="h-0.5 w-16 bg-gradient-to-r from-brand to-transparent"></div>
         </div>
 
         {/* Description */}
         <div className="space-y-2 mb-4">
           {project.description.map((line, idx) => (
-            <p key={idx} className="text-base text-gray-300 leading-relaxed">
+            <p key={idx} className="text-base text-foreground/80 leading-relaxed">
               {highlight(line, project.keywords)}
             </p>
           ))}
@@ -54,7 +54,7 @@ export const ProjectCard = ({ project }: { project: typeof projects[0] }) => {
           {project.techStack.map((tech, idx) => (
             <span
               key={idx}
-              className="px-3 py-1 text-xs font-medium text-white/80 bg-white/5 border border-white/10 rounded-md hover:bg-[#ff4d6d]/10 hover:border-[#ff4d6d]/30 hover:text-white transition-all duration-300"
+              className="px-3 py-1 text-xs font-medium text-foreground/80 bg-foreground/5 border border-foreground/10 rounded-md hover:bg-brand/10 hover:border-brand/30 hover:text-foreground transition-all duration-300"
             >
               {tech}
             </span>
@@ -68,7 +68,7 @@ export const ProjectCard = ({ project }: { project: typeof projects[0] }) => {
               href={project.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm text-[#ff4d6d] hover:text-[#ff87a2] transition-colors group/link pt-3 pb-1"
+              className="inline-flex items-center gap-2 text-sm text-brand hover:text-brand/80 transition-colors group/link pt-3 pb-1"
             >
               <span>View Project</span>
               <svg
@@ -89,11 +89,11 @@ export const ProjectCard = ({ project }: { project: typeof projects[0] }) => {
 
 
         {/* Bottom gradient line */}
-        <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#ff4d6d]/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+        <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-brand/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
       </div>
 
       {/* Glow background */}
-      <div className="absolute inset-0 -z-10 bg-[#ff4d6d]/5 blur-xl rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+      <div className="absolute inset-0 -z-10 bg-brand/5 blur-xl rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
     </div>
   );
 };

@@ -5,6 +5,18 @@
     <link rel="icon" type="image/svg+xml" href="/icons/v.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Vishal Ravishankar</title>
+    <script>
+      // Apply saved theme before first paint to avoid a flash. Defaults to dark.
+      (function () {
+        var t = "dark";
+        try {
+          t = localStorage.getItem("theme") === "light" ? "light" : "dark";
+        } catch (e) {}
+        var c = document.documentElement.classList;
+        c.remove("dark", "light");
+        c.add(t);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

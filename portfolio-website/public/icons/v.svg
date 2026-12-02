@@ -1,8 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="48" height="48">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <title>Vishal Ravishankar</title>
-  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle"
-        font-family="Poppins, Arial, sans-serif" font-size="55" font-weight="bold"
-        fill="#ff4d6d">
-    VR
-  </text>
+  <rect width="64" height="64" rx="14" fill="#000000"/>
+  <path d="M17 19 L32 47 L47 19" fill="none" stroke="#ffffff" stroke-width="9"
+        stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

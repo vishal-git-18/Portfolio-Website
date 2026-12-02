@@ -14,12 +14,12 @@ export default function Home() {
       </div>
 
       {/* Greeting */}
-      <h2 className="mt-4 text-xl font-sans font-semibold text-gray-200 text-center">
+      <h2 className="mt-4 text-xl font-sans font-semibold text-foreground/90 text-center">
         Hi, I'm Vishal
       </h2>
 
       {/* Main Heading */}
-      <h1 className="mt-4 text-5xl md:text-6xl font-sans font-semibold text-white text-center relative leading-tight">
+      <h1 className="mt-4 text-5xl md:text-6xl font-sans font-semibold text-foreground text-center relative leading-tight">
         <span className="relative inline-block">
           Building
           {/* Squiggly line under the word */}
@@ -31,7 +31,7 @@ export default function Home() {
           >
             <path
               d="M0,7 Q40,1 100,10"
-              stroke="#d1d5db"
+              stroke="currentColor"
               strokeWidth="3"
               fill="transparent"
               strokeLinecap="round"
@@ -42,7 +42,7 @@ export default function Home() {
       </h1>
 
       {/* Description */}
-      <p className="mt-8 text-base md:text-lg text-gray-400 text-center max-w-md md:max-w-xl leading-relaxed">
+      <p className="mt-8 text-base md:text-lg text-muted-foreground text-center max-w-md md:max-w-xl leading-relaxed">
         A Software Developer and Data Enthusiast based in Bangalore. <br />
         I specialize in creating responsive designs, architecting systems, and making data work seamlessly.
       </p>
@@ -56,7 +56,7 @@ export default function Home() {
       >
         <Button
           className="text-xs rounded-full px-6 py-2 font-semibold"
-          style={{ backgroundColor: "#ff4d6d", color: "#ffffff" }}
+          style={{ backgroundColor: "hsl(var(--brand))", color: "#ffffff" }}
         >
           CONNECT WITH ME
         </Button>

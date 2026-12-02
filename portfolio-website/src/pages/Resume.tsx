@@ -7,7 +7,7 @@ export default function Resume() {
       <iframe
         src={RESUME_PATH}
         title="Resume"
-        className="w-3/4 flex-1 min-h-[80vh] rounded-2xl border border-white/10 bg-[#111111]"
+        className="w-3/4 flex-1 min-h-[80vh] rounded-2xl border border-foreground/10 bg-card"
       />
     </div>
   );

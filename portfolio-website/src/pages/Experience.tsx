@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 const Highlight = ({ children }: { children: ReactNode }) => (
-  <span className="text-[#ff4d6d] font-semibold">{children}</span>
+  <span className="text-brand font-semibold">{children}</span>
 );
 
 type Role = {
@@ -65,18 +65,18 @@ export default function Experience() {
       <div className="flex-1 flex flex-col justify-center py-16">
         <h1
           className="text-[7rem] md:text-[9rem] font-extrabold leading-none tracking-tight"
-          style={{ color: "#FFFFFF" }}
+          style={{ color: "hsl(var(--foreground))" }}
         >
           WORK
         </h1>
         <h2
           className="text-4xl md:text-5xl italic font-[cursive] font-light"
-          style={{ color: "#ff4d6d" }}
+          style={{ color: "hsl(var(--brand))" }}
         >
           EXPERIENCE
         </h2>
 
-        <p className="text-gray-400 mt-8 max-w-xl 2xl:max-w-2xl text-lg 2xl:text-lg leading-relaxed">
+        <p className="text-muted-foreground mt-8 max-w-xl 2xl:max-w-2xl text-lg 2xl:text-lg leading-relaxed">
           I started out building backend services and internal tools, and now
           I work on AI agents that help teams debug and resolve problems
           faster. Along the way I've learned to build things that are fast,
@@ -88,27 +88,27 @@ export default function Experience() {
       <div className="flex-1 flex flex-col justify-center gap-8 py-16">
         {roles.map((role) => (
           <div key={role.company} className="relative group">
-            <div className="relative p-6 rounded-2xl border border-white/10 bg-[#111111] overflow-hidden shadow-lg transition-all duration-500 group-hover:border-[#ff4d6d]/50">
+            <div className="relative p-6 rounded-2xl border border-foreground/10 bg-card overflow-hidden shadow-lg transition-all duration-500 group-hover:border-brand/50">
             {/* Accent gradient circle */}
-            <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-[#ff4d6d]/20 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-brand/20 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
-            <h3 className="relative text-2xl 2xl:text-2xl font-bold text-white">{role.company}</h3>
-            <p className="relative text-sm 2xl:text-sm text-gray-400 italic mb-3">
+            <h3 className="relative text-2xl 2xl:text-2xl font-bold text-foreground">{role.company}</h3>
+            <p className="relative text-sm 2xl:text-sm text-muted-foreground italic mb-3">
               {role.title} &nbsp;|&nbsp; {role.period} &nbsp;|&nbsp; {role.location}
             </p>
 
-            <ul className="list-disc list-inside text-gray-300 relative space-y-2 text-sm md:text-base 2xl:text-base">
+            <ul className="list-disc list-inside text-foreground/80 relative space-y-2 text-sm md:text-base 2xl:text-base">
               {role.bullets.map((bullet, i) => (
                 <li key={i}>{bullet}</li>
               ))}
             </ul>
 
-            <p className="relative mt-4 text-sm 2xl:text-sm text-gray-500 flex flex-wrap gap-1 items-center">
-              <span className="font-semibold text-[#ff4d6d]">Tech Stack:</span>
+            <p className="relative mt-4 text-sm 2xl:text-sm text-muted-foreground flex flex-wrap gap-1 items-center">
+              <span className="font-semibold text-brand">Tech Stack:</span>
               {role.stack.map((tech) => (
                 <span
                   key={tech}
-                  className="px-2 py-1 border border-gray-600 rounded-full transition-colors duration-200 hover:text-gray-100 hover:border-gray-300 hover:bg-white/10 cursor-default"
+                  className="px-2 py-1 border border-foreground/30 rounded-full transition-colors duration-200 hover:text-foreground hover:border-foreground/60 hover:bg-foreground/10 cursor-default"
                 >
                   {tech}
                 </span>
@@ -116,11 +116,11 @@ export default function Experience() {
             </p>
 
             {/* Bottom gradient line */}
-            <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#ff4d6d]/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-brand/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
             </div>
 
             {/* Glow background */}
-            <div className="absolute inset-0 -z-10 bg-[#ff4d6d]/5 blur-xl rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div className="absolute inset-0 -z-10 bg-brand/5 blur-xl rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
           </div>
         ))}
       </div>
