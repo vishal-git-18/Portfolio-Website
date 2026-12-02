@@ -3,7 +3,7 @@ export default function AboutMe() {
     <div className="flex flex-col md:flex-row w-full min-h-screen px-6 md:px-16 bg-background gap-8">
 
       {/* Left Column */}
-      <div className="flex-1 flex flex-col justify-start pt-20 md:pt-20 text-center md:text-left space-y-6 md:space-y-8">
+      <div className="flex-1 flex flex-col justify-start md:justify-center pt-32 md:pt-0 md:pb-24 text-center md:text-left space-y-6 md:space-y-8">
         {/* Greeting */}
         <h2 className="text-2xl md:text-3xl font-sans font-medium text-gray-300">
           Hey, I'm Vishal
@@ -48,14 +48,14 @@ export default function AboutMe() {
 
 
       {/* Right Column */}
-      <div className="flex-1 flex flex-col justify-start pt-32 md:pt-32 max-w-md md:max-w-lg text-gray-300 leading-relaxed mx-auto md:mx-0 text-sm md:text-base space-y-6 md:space-y-8 text-justify">
+      <div className="flex-1 flex flex-col justify-start md:justify-center pt-40 md:pt-0 md:pb-24 max-w-md md:max-w-lg text-gray-300 leading-relaxed mx-auto md:mx-0 text-base md:text-lg space-y-6 md:space-y-8 text-justify">
 
         <p>
-          🎓 I'm a recent graduate from <span className="font-semibold text-[#ff4d6d]">PES University</span> with a strong tech background. I enjoy putting those skills to use by building <span className="font-semibold text-[#ff4d6d]">products and applications</span> that solve problems I can relate to.
+          🎓 I'm a <span className="font-semibold text-[#ff4d6d]">PES University</span> graduate and now a working professional with over a year of <span className="font-semibold text-[#ff4d6d]">full-time experience</span> and a year of <span className="font-semibold text-[#ff4d6d]">internship experience</span>. I enjoy building <span className="font-semibold text-[#ff4d6d]">products and applications</span> that solve real problems.
         </p>
 
         <p>
-          🤖 Recently, I've started exploring <span className="font-serif font-bold text-[#ff4d6d]">AI & Machine Learning</span>, integrating them into applications effectively. I also love <span className="font-semibold text-[#ff4d6d]">system design</span>—a skill I find extremely underrated—and creating <span className="font-semibold text-[#ff4d6d]">intuitive user interfaces</span> that users find engaging.
+          🤖 I've worked on several projects across the ever-evolving world of <span className="font-serif font-bold text-[#ff4d6d]">AI</span>, and I'm always exploring where it can <span className="font-semibold text-[#ff4d6d]">speed up and optimize everyday workflows</span>. I also love <span className="font-semibold text-[#ff4d6d]">system design</span>—a skill I find extremely underrated—and creating <span className="font-semibold text-[#ff4d6d]">intuitive user interfaces</span> that users find engaging.
         </p>
 
         <p>
