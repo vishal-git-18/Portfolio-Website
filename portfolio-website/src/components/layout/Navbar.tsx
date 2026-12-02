@@ -6,7 +6,7 @@ const links = [
   { to: "/about", label: "About" },
   { to: "/projects", label: "Projects" },
   { to: "/experience", label: "Experience" },
-  // { to: "/resume", label: "Resume" },
+  { to: "/resume", label: "Resume" },
 ];
 
 export default function Navbar() {
