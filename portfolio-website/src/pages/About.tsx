@@ -1,24 +1,24 @@
 export default function AboutMe() {
   return (
-    <div className="flex flex-col md:flex-row w-full min-h-screen px-6 md:px-16 bg-background gap-8">
+    <div className="flex flex-col md:flex-row w-full min-h-screen px-6 md:px-16 2xl:px-24 bg-background gap-8 2xl:gap-20 2xl:max-w-[2200px] 2xl:mx-auto">
 
       {/* Left Column */}
       <div className="flex-1 flex flex-col justify-start md:justify-center pt-32 md:pt-0 md:pb-24 text-center md:text-left space-y-6 md:space-y-8">
         {/* Greeting */}
-        <h2 className="text-2xl md:text-3xl font-sans font-medium text-gray-300">
+        <h2 className="text-2xl md:text-3xl 2xl:text-4xl font-sans font-medium text-gray-300">
           Hey, I'm Vishal
         </h2>
 
         {/* Role */}
         <h1
-          className="text-5xl md:text-6xl font-serif font-extrabold leading-tight"
+          className="text-5xl md:text-6xl 2xl:text-7xl font-serif font-extrabold leading-tight"
           style={{ color: "#ff4d6d" }}
         >
           A Software Developer & <br /> Data Engineer
         </h1>
 
         {/* Tagline */}
-        <p className="text-xl md:text-xl font-sans text-gray-400 max-w-lg">
+        <p className="text-xl md:text-xl 2xl:text-2xl font-sans text-gray-400 max-w-lg 2xl:max-w-xl">
           Transforming{" "}
           <span className="font-semibold" style={{ color: "#ff4d6d" }}>
             novel ideas
@@ -32,8 +32,8 @@ export default function AboutMe() {
 
 
       {/* Center Column: Image */}
-      <div className="flex-[0.8] flex justify-center md:self-end">
-        <div className="w-[440px] md:w-[520px] lg:w-[620px] h-auto overflow-hidden">
+      <div className="flex-[0.8] 2xl:flex-[1.5] flex justify-center md:self-end">
+        <div className="w-[440px] md:w-[520px] lg:w-[620px] 2xl:w-full 2xl:max-w-[900px] h-auto overflow-hidden">
           <img
             src="/images/about/profile.jpg"
             alt="About Me"
@@ -48,7 +48,7 @@ export default function AboutMe() {
 
 
       {/* Right Column */}
-      <div className="flex-1 flex flex-col justify-start md:justify-center pt-40 md:pt-0 md:pb-24 max-w-md md:max-w-lg text-gray-300 leading-relaxed mx-auto md:mx-0 text-base md:text-lg space-y-6 md:space-y-8 text-justify">
+      <div className="flex-1 flex flex-col justify-start md:justify-center pt-40 md:pt-0 md:pb-24 max-w-md md:max-w-lg 2xl:max-w-none text-gray-300 leading-relaxed mx-auto md:mx-0 text-base md:text-lg 2xl:text-xl space-y-6 md:space-y-8 2xl:space-y-10 text-justify">
 
         <p>
           🎓 I'm a <span className="font-semibold text-[#ff4d6d]">PES University</span> graduate and now a working professional with over a year of <span className="font-semibold text-[#ff4d6d]">full-time experience</span> and a year of <span className="font-semibold text-[#ff4d6d]">internship experience</span>. I enjoy building <span className="font-semibold text-[#ff4d6d]">products and applications</span> that solve real problems.

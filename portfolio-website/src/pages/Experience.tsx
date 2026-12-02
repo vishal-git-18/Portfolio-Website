@@ -76,7 +76,7 @@ export default function Experience() {
           EXPERIENCE
         </h2>
 
-        <p className="text-gray-400 mt-8 max-w-xl text-lg leading-relaxed">
+        <p className="text-gray-400 mt-8 max-w-xl 2xl:max-w-2xl text-lg 2xl:text-lg leading-relaxed">
           I started out building backend services and internal tools, and now
           I work on AI agents that help teams debug and resolve problems
           faster. Along the way I've learned to build things that are fast,
@@ -87,22 +87,23 @@ export default function Experience() {
       {/* RIGHT SIDE — Experience Cards */}
       <div className="flex-1 flex flex-col justify-center gap-8 py-16">
         {roles.map((role) => (
-          <div
-            key={role.company}
-            className="p-6 rounded-2xl border border-gray-700 bg-[#111111] hover:scale-[1.02] transition-transform duration-300 shadow-lg"
-          >
-            <h3 className="text-2xl font-bold text-white">{role.company}</h3>
-            <p className="text-sm text-gray-400 italic mb-3">
+          <div key={role.company} className="relative group">
+            <div className="relative p-6 rounded-2xl border border-white/10 bg-[#111111] overflow-hidden shadow-lg transition-all duration-500 group-hover:border-[#ff4d6d]/50">
+            {/* Accent gradient circle */}
+            <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-[#ff4d6d]/20 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+            <h3 className="relative text-2xl 2xl:text-2xl font-bold text-white">{role.company}</h3>
+            <p className="relative text-sm 2xl:text-sm text-gray-400 italic mb-3">
               {role.title} &nbsp;|&nbsp; {role.period} &nbsp;|&nbsp; {role.location}
             </p>
 
-            <ul className="list-disc list-inside text-gray-300 space-y-2 text-sm md:text-base">
+            <ul className="list-disc list-inside text-gray-300 relative space-y-2 text-sm md:text-base 2xl:text-base">
               {role.bullets.map((bullet, i) => (
                 <li key={i}>{bullet}</li>
               ))}
             </ul>
 
-            <p className="mt-4 text-sm text-gray-500 flex flex-wrap gap-1 items-center">
+            <p className="relative mt-4 text-sm 2xl:text-sm text-gray-500 flex flex-wrap gap-1 items-center">
               <span className="font-semibold text-[#ff4d6d]">Tech Stack:</span>
               {role.stack.map((tech) => (
                 <span
@@ -113,6 +114,13 @@ export default function Experience() {
                 </span>
               ))}
             </p>
+
+            {/* Bottom gradient line */}
+            <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#ff4d6d]/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            </div>
+
+            {/* Glow background */}
+            <div className="absolute inset-0 -z-10 bg-[#ff4d6d]/5 blur-xl rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
           </div>
         ))}
       </div>
