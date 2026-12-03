@@ -1,24 +1,31 @@
+/*
+ * Responsive layout
+ *  - < lg  : single stacked column (intro, image, bio)
+ *  - >= lg : three columns — intro | image | bio. The image scales with the
+ *            viewport (vw) so the text columns always keep enough room.
+ *  - >= 3xl: large-screen sizing (bigger image and type)
+ */
 export default function AboutMe() {
   return (
-    <div className="flex flex-col md:flex-row w-full min-h-screen px-6 md:px-16 3xl:px-24 bg-background gap-8 3xl:gap-20 3xl:max-w-[2200px] 3xl:mx-auto">
+    <div className="flex flex-col lg:flex-row w-full min-h-screen px-6 lg:px-12 2xl:px-16 3xl:px-24 bg-background gap-8 lg:gap-4 2xl:gap-8 3xl:gap-20 3xl:max-w-[2200px] 3xl:mx-auto">
 
       {/* Left Column */}
-      <div className="flex-1 flex flex-col justify-start md:justify-center pt-32 md:pt-0 md:pb-24 text-center md:text-left space-y-6 md:space-y-8">
+      <div className="flex-1 lg:min-w-0 flex flex-col justify-start lg:justify-center pt-32 lg:pt-0 lg:pb-24 text-center lg:text-left space-y-6 lg:space-y-4 2xl:space-y-6">
         {/* Greeting */}
-        <h2 className="text-2xl md:text-3xl 3xl:text-4xl font-sans font-medium text-foreground/80">
+        <h2 className="text-2xl lg:text-2xl 2xl:text-3xl 3xl:text-4xl font-sans font-medium text-foreground/80">
           Hey, I'm Vishal
         </h2>
 
-        {/* Role */}
+        {/* Role ("Developer &" is kept together with a non-breaking space) */}
         <h1
-          className="text-5xl md:text-6xl 3xl:text-7xl font-serif font-extrabold leading-tight"
+          className="text-5xl lg:text-3xl xl:text-4xl min-[1340px]:text-5xl 3xl:text-7xl font-serif font-extrabold leading-tight"
           style={{ color: "hsl(var(--brand))" }}
         >
-          A Software Developer & <br /> Data Engineer
+          A Software Developer&nbsp;&amp; <br /> Data Engineer
         </h1>
 
         {/* Tagline */}
-        <p className="text-xl md:text-xl 3xl:text-2xl font-sans text-muted-foreground max-w-lg 3xl:max-w-xl">
+        <p className="text-xl lg:text-lg 2xl:text-xl 3xl:text-2xl font-sans text-muted-foreground max-w-lg 3xl:max-w-xl mx-auto lg:mx-0">
           Transforming{" "}
           <span className="font-semibold" style={{ color: "hsl(var(--brand))" }}>
             novel ideas
@@ -32,8 +39,8 @@ export default function AboutMe() {
 
 
       {/* Center Column: Image */}
-      <div className="flex-[0.8] 3xl:flex-[1.5] flex justify-center md:self-end">
-        <div className="w-[440px] md:w-[520px] lg:w-[682px] 3xl:w-full 3xl:max-w-[900px] h-auto overflow-hidden">
+      <div className="shrink-0 3xl:shrink 3xl:flex-[1.5] flex justify-center lg:self-end">
+        <div className="w-[440px] max-w-full lg:w-[38vw] 3xl:w-full 3xl:max-w-[900px] h-auto overflow-hidden">
           <img
             src="/images/about/profile.png"
             alt="About Me"
@@ -45,7 +52,7 @@ export default function AboutMe() {
 
 
       {/* Right Column */}
-      <div className="flex-1 flex flex-col justify-start md:justify-center pt-40 md:pt-0 md:pb-24 max-w-md md:max-w-lg 3xl:max-w-none text-foreground/80 leading-relaxed mx-auto md:mx-0 text-base md:text-lg 3xl:text-xl space-y-6 md:space-y-8 3xl:space-y-10 text-justify">
+      <div className="flex-1 lg:min-w-0 flex flex-col justify-start lg:justify-center pt-8 lg:pt-0 lg:pb-24 max-w-lg lg:max-w-none 3xl:max-w-none text-foreground/80 leading-relaxed mx-auto lg:mx-0 text-base lg:text-sm xl:text-base 2xl:text-lg 3xl:text-xl space-y-6 lg:space-y-3 2xl:space-y-5 3xl:space-y-10 text-left 3xl:text-justify">
 
         <p>
           🎓 I'm a <span className="font-semibold text-brand">PES University</span> graduate and now a working professional with over a year of <span className="font-semibold text-brand">full-time experience</span> and a year of <span className="font-semibold text-brand">internship experience</span>. I enjoy building <span className="font-semibold text-brand">products and applications</span> that solve real problems.
@@ -60,7 +67,6 @@ export default function AboutMe() {
         </p>
 
       </div>
-
 
     </div>
   );
